@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.nbc
+*.nbi
+.venv/
+.pytest_cache/
+.validation/
+data/raw/
+figures/*.png
+figures/*.pdf

@@ -1,0 +1,475 @@
+{
+  "project": "Nonlinear Dilatancy-Permeability Bifurcation Theory",
+  "artifacts": {
+    "theorem1_sweeps_npz": "results/theory/theorem1_sweeps.npz",
+    "theorem2_floquet_npz": "results/theory/theorem2_floquet.npz",
+    "theorem3_phase_maps_npz": "results/theory/theorem3_phase_maps.npz"
+  },
+  "theorem1": {
+    "symbolic": {
+      "laws": {
+        "aging": {
+          "nu_V": "1",
+          "nu_theta": "-A_LD*Pi_p + 1",
+          "d3_latex": "- \\frac{\\left(\\eta_{hat} + 1\\right) \\left(A_{LD} \\Pi_{d} a - \\mu_{0}\\right)}{\\mu_{0}}",
+          "d2_latex": "- B \\left(\\frac{A_{LD} \\Pi_{irr} a}{\\mu_{0}} + 1\\right) + \\Pi_{d} + \\Pi_{irr} + k_{hat} \\left(- \\frac{A_{LD} \\Pi_{d} a}{\\mu_{0}} + 1\\right) + \\left(\\eta_{hat} + 1\\right) \\left(- \\frac{A_{LD} \\Pi_{d} \\Pi_{p} a}{\\mu_{0}} - A_{LD} \\Pi_{p} + W_{d} + 1\\right)",
+          "d1_latex": "- B \\left(\\frac{A_{LD} \\Pi_{irr} \\Pi_{p} a}{\\mu_{0}} + W_{d}\\right) + \\Pi_{irr} \\left(- A_{LD} \\Pi_{p} + 1\\right) + W_{d} \\left(\\eta_{hat} + 1\\right) \\left(- A_{LD} \\Pi_{p} + 1\\right) + k_{hat} \\left(- \\frac{A_{LD} \\Pi_{d} \\Pi_{p} a}{\\mu_{0}} - A_{LD} \\Pi_{p} + W_{d} + 1\\right)",
+          "d0_latex": "- W_{d} k_{hat} \\left(A_{LD} \\Pi_{p} - 1\\right)",
+          "C2_latex": "\\frac{A_{LD} B \\Pi_{irr} a + A_{LD} \\Pi_{d} \\Pi_{p} a \\eta_{hat} + A_{LD} \\Pi_{d} \\Pi_{p} a + A_{LD} \\Pi_{d} a k_{hat} + A_{LD} \\Pi_{p} \\eta_{hat} \\mu_{0} + A_{LD} \\Pi_{p} \\mu_{0} + B \\mu_{0} - \\Pi_{d} \\mu_{0} - \\Pi_{irr} \\mu_{0} - W_{d} \\eta_{hat} \\mu_{0} - W_{d} \\mu_{0} - \\eta_{hat} \\mu_{0} - k_{hat} \\mu_{0} - \\mu_{0}}{\\left(\\eta_{hat} + 1\\right) \\left(A_{LD} \\Pi_{d} a - \\mu_{0}\\right)}",
+          "C1_latex": "\\frac{A_{LD} B \\Pi_{irr} \\Pi_{p} a + A_{LD} \\Pi_{d} \\Pi_{p} a k_{hat} + A_{LD} \\Pi_{irr} \\Pi_{p} \\mu_{0} + A_{LD} \\Pi_{p} W_{d} \\eta_{hat} \\mu_{0} + A_{LD} \\Pi_{p} W_{d} \\mu_{0} + A_{LD} \\Pi_{p} k_{hat} \\mu_{0} + B W_{d} \\mu_{0} - \\Pi_{irr} \\mu_{0} - W_{d} \\eta_{hat} \\mu_{0} - W_{d} k_{hat} \\mu_{0} - W_{d} \\mu_{0} - k_{hat} \\mu_{0}}{\\left(\\eta_{hat} + 1\\right) \\left(A_{LD} \\Pi_{d} a - \\mu_{0}\\right)}",
+          "C0_latex": "\\frac{W_{d} k_{hat} \\mu_{0} \\left(A_{LD} \\Pi_{p} - 1\\right)}{\\left(\\eta_{hat} + 1\\right) \\left(A_{LD} \\Pi_{d} a - \\mu_{0}\\right)}",
+          "channeling_correction_latex": "i \\Xi_{ch} \\left(- \\frac{A_{LD} B \\Pi_{p} a}{\\mu_{0}} - A_{LD} \\Pi_{p} + lam \\left(- \\frac{A_{LD} B a}{\\mu_{0}} + 1\\right) + 1\\right)",
+          "drained_kc_formula": "B - 1 + A_LD * Pi_p - eta_hat"
+        },
+        "slip": {
+          "nu_V": "A_LD*Pi_p + 1",
+          "nu_theta": "1",
+          "d3_latex": "- \\frac{\\left(\\eta_{hat} + 1\\right) \\left(A_{LD} \\Pi_{d} a - \\mu_{0}\\right)}{\\mu_{0}}",
+          "d2_latex": "- B \\left(\\frac{A_{LD} \\Pi_{irr} a}{\\mu_{0}} + A_{LD} \\Pi_{p} + 1\\right) + \\Pi_{d} \\left(A_{LD} \\Pi_{p} + 1\\right) + \\Pi_{irr} + k_{hat} \\left(- \\frac{A_{LD} \\Pi_{d} a}{\\mu_{0}} + 1\\right) + \\left(\\eta_{hat} + 1\\right) \\left(- \\frac{A_{LD} \\Pi_{d} \\Pi_{p} a}{\\mu_{0}} + W_{d} + 1\\right)",
+          "d1_latex": "- B \\left(\\frac{A_{LD} \\Pi_{irr} \\Pi_{p} a}{\\mu_{0}} + W_{d} \\left(A_{LD} \\Pi_{p} + 1\\right)\\right) + \\Pi_{irr} + W_{d} \\left(\\eta_{hat} + 1\\right) + k_{hat} \\left(- \\frac{A_{LD} \\Pi_{d} \\Pi_{p} a}{\\mu_{0}} + W_{d} + 1\\right)",
+          "d0_latex": "W_{d} k_{hat}",
+          "C2_latex": "\\frac{A_{LD} B \\Pi_{irr} a + A_{LD} B \\Pi_{p} \\mu_{0} + A_{LD} \\Pi_{d} \\Pi_{p} a \\eta_{hat} + A_{LD} \\Pi_{d} \\Pi_{p} a - A_{LD} \\Pi_{d} \\Pi_{p} \\mu_{0} + A_{LD} \\Pi_{d} a k_{hat} + B \\mu_{0} - \\Pi_{d} \\mu_{0} - \\Pi_{irr} \\mu_{0} - W_{d} \\eta_{hat} \\mu_{0} - W_{d} \\mu_{0} - \\eta_{hat} \\mu_{0} - k_{hat} \\mu_{0} - \\mu_{0}}{\\left(\\eta_{hat} + 1\\right) \\left(A_{LD} \\Pi_{d} a - \\mu_{0}\\right)}",
+          "C1_latex": "\\frac{A_{LD} B \\Pi_{irr} \\Pi_{p} a + A_{LD} B \\Pi_{p} W_{d} \\mu_{0} + A_{LD} \\Pi_{d} \\Pi_{p} a k_{hat} + B W_{d} \\mu_{0} - \\Pi_{irr} \\mu_{0} - W_{d} \\eta_{hat} \\mu_{0} - W_{d} k_{hat} \\mu_{0} - W_{d} \\mu_{0} - k_{hat} \\mu_{0}}{\\left(\\eta_{hat} + 1\\right) \\left(A_{LD} \\Pi_{d} a - \\mu_{0}\\right)}",
+          "C0_latex": "- \\frac{W_{d} k_{hat} \\mu_{0}}{\\left(\\eta_{hat} + 1\\right) \\left(A_{LD} \\Pi_{d} a - \\mu_{0}\\right)}",
+          "channeling_correction_latex": "i \\Xi_{ch} \\left(- \\frac{A_{LD} B \\Pi_{p} a}{\\mu_{0}} + lam \\left(- \\frac{A_{LD} B a}{\\mu_{0}} + 1\\right) + 1\\right)",
+          "drained_kc_formula": "B * (1 + A_LD * Pi_p) - 1 - eta_hat"
+        }
+      },
+      "dunham2024_aseismic_root_latex": "- \\frac{S \\left(K \\omega_{d} + i \\gamma_{ch} \\kappa_{w} \\mu_{0}\\right)}{K S + \\beta_{irr} \\mu_{0}}",
+      "critical_pressurization_rate": {
+        "aging_saddle_node": "p_dot_crit = b * sigma'_0 * V0 / (alpha_LD * Dc)  [r_p = 1]",
+        "slip_behavior": "Smooth V0*theta0/Dc = exp(r_p), no finite-r_p saddle node; stronger small-r_p destabilization slope d(k_hat_c)/d(r_p) = b/a > 1"
+      },
+      "dilatancy_LD_wellposedness": "chi_DLD = alpha_LD * eps_dil / (b * S * sigma'_0) < 1",
+      "dynamic_wellposedness_horizon_remark": {
+        "formula": "Delta_p_wp = sigma'_n0 * (1 - chi_0), where chi_0 = alpha_LD * eps_dil / (b * S * sigma'_n0)",
+        "latex": "\\sigma_{0} \\left(1 - \\chi_{0}\\right)",
+        "chi_DLD_of_dp_latex": "\\frac{\\chi_{0}}{- \\frac{dp}{\\sigma_{0}} + 1}",
+        "physical_meaning": "Under finite overpressure Delta_p, chi_DLD(Delta_p) = chi_0 / (1 - Delta_p/sigma'_n0) reaches unity at Delta_p_wp = sigma'_n0 * (1 - chi_0) < sigma'_n0, causing Hadamard ultra-short-wavelength blow-up (d3 -> 0+) strictly prior to tensile hydraulic fracturing (Delta_p = sigma'_n0).",
+        "normalized_horizon_at_chi0_0p08": 0.92,
+        "normalized_horizon_at_chi0_0p23": 0.77,
+        "symbolic_verified": true
+      },
+      "geometry_prefactors": {
+        "gamma_2D_griffith_half_length": 0.6366197723675814,
+        "gamma_2D_uenishi_rice_half_length": 0.5789,
+        "gamma_2D_uenishi_rice_full_length": 1.1578,
+        "gamma_3D_eshelby_radius_nu025": 0.916297857297023,
+        "gamma_3D_axisymmetric_eigenmode": 0.9926,
+        "modulus_convention_note": "2D plane-strain uses G* = G/(1-nu) for Mode II (or G for Mode III): L_c^{2D} = (2/pi) G*/K_c, L_c^{UR} = 1.1578 G*/K_c (full length). 3D circular Eshelby crack uses shear modulus G: R_c^{3D} = (7*pi/24) G/K_c at nu=0.25 (peak-slip stiffness), with axisymmetric PDE eigenmode prefactor 0.9926 G_3D/K_c.",
+        "ratio_Rc3D_to_Lc2D_ModeIII_Gstar_eq_G": 1.439317308492198,
+        "ratio_Rc3D_to_Lc2D_ModeII_nu025": 1.0794879813691485,
+        "radial_bessel_drainage_factor": 1.72200268503043
+      },
+      "symbolic_assertions_passed": true
+    },
+    "reduction_checks": {
+      "ruina1983_aging": {
+        "computed_kc": 0.875,
+        "exact_kc": 0.875,
+        "abs_err_kc": 0.0,
+        "computed_omega": 0.9354143466934852,
+        "exact_omega": 0.9354143466934853,
+        "abs_err_omega": 1.1102230246251565e-16
+      },
+      "ruina1983_slip": {
+        "computed_kc": 0.875,
+        "exact_kc": 0.875,
+        "abs_err_kc": 0.0,
+        "computed_omega": 0.9354143466934852,
+        "exact_omega": 0.9354143466934853,
+        "abs_err_omega": 1.1102230246251565e-16
+      },
+      "segall_rice1995": {
+        "computed_kc_finite_Wd": 0.6119161212035483,
+        "exact_kc_finite_Wd": 0.6119161212035482,
+        "abs_err": 1.1102230246251565e-16,
+        "computed_kc_undrained": 0.47500000000000003,
+        "exact_kc_undrained": 0.475,
+        "abs_err_undrained": 5.551115123125783e-17
+      },
+      "alghannam_juanes2020": {
+        "aging_computed": 1.175,
+        "aging_exact": 1.175,
+        "aging_abs_err": 0.0,
+        "slip_computed": 1.4375,
+        "slip_exact": 1.4375,
+        "slip_abs_err": 0.0
+      },
+      "heimisson2021": {
+        "chi_DLD": 0.08,
+        "computed_kc": 0.5163043478260783,
+        "exact_kc": 0.5163043478260869,
+        "abs_err": 8.659739592076221e-15
+      },
+      "dunham2024_aseismic": {
+        "computed_s": -0.1998800719568108,
+        "exact_s": -0.19988007195682592,
+        "rel_err": 7.567932391872034e-14
+      },
+      "saez_lecampion2024_3d": {
+        "computed_kc": 0.875,
+        "exact_kc": 0.875,
+        "abs_err_kc": 0.0,
+        "computed_Rc_over_LR": 0.916297857297023,
+        "exact_gamma_3D": 0.916297857297023,
+        "abs_err_Rc": 0.0
+      },
+      "radiation_damping_RLR2001": {
+        "eta_hat": 0.25,
+        "computed_kc": 0.625,
+        "exact_kc": 0.625,
+        "abs_err": 0.0
+      },
+      "eigenvalue_crossing_aging": {
+        "kc_full": 0.8228698606730662,
+        "hopf_freq": 0.7232454454508473,
+        "max_Re_below": 0.004684917379983585,
+        "max_Re_at_kc": 1.8172240019833308e-16,
+        "max_Re_above": -0.004677037481635186
+      },
+      "eigenvalue_crossing_slip": {
+        "kc_full": 0.8918015576169838,
+        "hopf_freq": 0.8660691804931919,
+        "max_Re_below": 0.005111140337905228,
+        "max_Re_at_kc": -1.491862189340054e-16,
+        "max_Re_above": -0.005100330342992013
+      }
+    },
+    "sweeps": {
+      "runtime_seconds": 7.908,
+      "npz_file": "results/theory/theorem1_sweeps.npz",
+      "headline_metrics": {
+        "Lc_2d_aging_Pid05_Pip0_Rk1": 1.819077440577278,
+        "Lc_2d_aging_Pid05_Pip0_Rk1000": 0.6414214550940166,
+        "Lc_2d_collapse_factor_Pid05": 2.836009656569168,
+        "Lc_2d_aging_Pid10_Pip0_Rk1": null,
+        "Lc_2d_aging_Pid10_Pip0_Rk1_is_unconditionally_stable": true,
+        "Lc_2d_aging_Pid10_Pip0_Rk1000": 0.6432775088240325,
+        "Lc_3d_aging_Pid05_Pip0_Rk1": 2.630086846651023,
+        "Lc_3d_aging_Pid05_Pip0_Rk1000": 0.920208990559834,
+        "unconditionally_stable_points": {
+          "aging_2d_planar": 211,
+          "aging_3d_radial": 183,
+          "slip_2d_planar": 212,
+          "slip_3d_radial": 183,
+          "total_points_per_sweep": 1220
+        },
+        "aging_vs_slip_kc_ratio_Pid04_Pip004": {
+          "aging": 1.3313684875443155,
+          "slip": 1.5994536315919496
+        },
+        "channeling_boost_Xi05_Wd05_aging": 1.8609074193966568,
+        "wkbj_fraction_valid_gt3_aging": 0.7403050108932462,
+        "wkbj_fraction_valid_gt10_aging": 0.5376906318082789
+      }
+    }
+  },
+  "theorem2": {
+    "verifications": {
+      "max_jacobian_fd_error": 2.7535065338923914e-09,
+      "max_numba_vs_scipy_DOP853_error": 1.2736709464888918e-09,
+      "max_theorem1_autonomous_consistency_error": 1.7255368442252566e-11,
+      "max_forced_liouville_error": 4.480660287242699e-11,
+      "forced_orbit_samples": [
+        {
+          "law": "aging",
+          "Pi_d": 0.0,
+          "Pi_Aeff": 0.006,
+          "rho_max": 0.4678998524724789,
+          "liouville_lhs": 0.2189302719437674,
+          "liouville_rhs": 0.21893027194900125,
+          "liouville_err": 5.2338411382635286e-12,
+          "orbit_residual": 8.881784197001252e-16,
+          "delta_cyc_over_T": 0.9999999999994619
+        },
+        {
+          "law": "aging",
+          "Pi_d": 0.0,
+          "Pi_Aeff": 0.02,
+          "rho_max": 1.0605276024535628,
+          "liouville_lhs": 0.19904842895046324,
+          "liouville_rhs": 0.19904842893975574,
+          "liouville_err": 1.0707490449846091e-11,
+          "orbit_residual": 3.552713678800501e-15,
+          "delta_cyc_over_T": 0.9999999999995085
+        },
+        {
+          "law": "aging",
+          "Pi_d": 0.4,
+          "Pi_Aeff": 0.04,
+          "rho_max": 0.10932631996237636,
+          "liouville_lhs": 0.00021189912800311674,
+          "liouville_rhs": 0.0002118991279765487,
+          "liouville_err": 2.656804897610554e-14,
+          "orbit_residual": 2.113864638886298e-13,
+          "delta_cyc_over_T": 0.9999999999990778
+        },
+        {
+          "law": "slip",
+          "Pi_d": 0.0,
+          "Pi_Aeff": 0.006,
+          "rho_max": 0.46821393423374463,
+          "liouville_lhs": 0.2192242882106413,
+          "liouville_rhs": 0.21922428819578754,
+          "liouville_err": 1.4853757113186816e-11,
+          "orbit_residual": 4.163336342344337e-15,
+          "delta_cyc_over_T": 0.9999999999998525
+        },
+        {
+          "law": "slip",
+          "Pi_d": 0.0,
+          "Pi_Aeff": 0.02,
+          "rho_max": 3.6748549768868,
+          "liouville_lhs": 0.19949779198701914,
+          "liouville_rhs": 0.19949779194221254,
+          "liouville_err": 4.480660287242699e-11,
+          "orbit_residual": 4.440892098500626e-16,
+          "delta_cyc_over_T": 0.9999999999995945
+        },
+        {
+          "law": "slip",
+          "Pi_d": 0.4,
+          "Pi_Aeff": 0.04,
+          "rho_max": 0.2661220611483415,
+          "liouville_lhs": 0.00024989126733754346,
+          "liouville_rhs": 0.00024989126730616,
+          "liouville_err": 3.1383478715091284e-14,
+          "orbit_residual": 2.942091015256665e-15,
+          "delta_cyc_over_T": 0.9999999999990191
+        }
+      ],
+      "mercuri_rudnicki2026_exact_rhs_error": 4.440892098500626e-16
+    },
+    "sweeps": {
+      "runtime_seconds": 32.348,
+      "npz_file": "results/theory/theorem2_floquet.npz",
+      "max_liouville_error_across_all_sweeps": 5.685848236680613e-09,
+      "resonant_trough_metrics": {
+        "omega_0_ruina": 0.9354143466934853,
+        "dry_aging_min_PiA": 0.0032187500000000003,
+        "dry_aging_res_Pi_w": 2.0,
+        "dry_slip_min_PiA": 0.0022812500000000003,
+        "dry_slip_res_Pi_w": 2.0,
+        "hm_tight_aging_min_PiA": 0.012432499999999999,
+        "hm_tight_aging_res_Pi_w": 1.8166666666666667,
+        "hm_tight_slip_min_PiA": 0.013482500000000001,
+        "hm_tight_slip_res_Pi_w": 1.9083333333333332,
+        "hm_chan_aging_min_PiA": 0.0034062500000000004,
+        "hm_chan_slip_min_PiA": 0.0024687499999999996,
+        "dilatancy_protection_gain_aging": 3.8625242718446597,
+        "channeling_erosion_ratio_aging": 0.27397948924190635,
+        "channeling_erosion_ratio_slip": 0.1831077322455034
+      },
+      "skin_depth_window_expansion": {
+        "aging_Rk1_PiA_well_Omega005": 0.014295490699800482,
+        "aging_Rk1_PiA_well_Omega100": 0.1001178654350626,
+        "expansion_factor_Omega005_to_100_aging": 7.00345777122991,
+        "permeability_erosion_factor_at_Omega100_aging": 13.79133016460072,
+        "slip_Rk1_PiA_well_Omega005": 0.01467147580180538,
+        "slip_Rk25_PiA_well_Omega005": 0.003265430010526653,
+        "permeability_erosion_factor_at_Omega100_slip": 18.81252600959266
+      },
+      "ratcheting_regimeIV_window": {
+        "aging": {
+          "primary_contiguous_PiA_range": [
+            0.004507867809469583,
+            0.026222678748431292
+          ],
+          "primary_contiguous_Ncrit_range": [
+            0.1078259196973212,
+            66.09728877446015
+          ],
+          "primary_index_span": [
+            6,
+            19
+          ],
+          "reentrant_period1_islands": []
+        },
+        "slip": {
+          "primary_contiguous_PiA_range": [
+            0.0034381444037171497,
+            0.026222678748431292
+          ],
+          "primary_contiguous_Ncrit_range": [
+            0.10782591969746447,
+            71.48858475906087
+          ],
+          "primary_index_span": [
+            4,
+            19
+          ],
+          "reentrant_period1_islands": [
+            {
+              "PiA_range": [
+                0.2,
+                0.2
+              ],
+              "Ncrit_range": [
+                31.377342632075983,
+                31.377342632075983
+              ],
+              "index_span": [
+                34,
+                34
+              ],
+              "physical_mechanism": "Re-entrant period-1 synchronization island above the upper boundary of the 2:1 period-doubling Arnold tongue (high-amplitude forcing re-locks Cycle-1 orbit to rho_max < 1 before permeability ratcheting drives instability)."
+            }
+          ]
+        },
+        "aging_RegimeIV_PiA_range": [
+          0.004507867809469583,
+          0.026222678748431292
+        ],
+        "aging_RegimeIV_Ncrit_range": [
+          0.1078259196973212,
+          66.09728877446015
+        ],
+        "slip_RegimeIV_PiA_range": [
+          0.0034381444037171497,
+          0.026222678748431292
+        ],
+        "slip_RegimeIV_Ncrit_range": [
+          0.10782591969746447,
+          71.48858475906087
+        ]
+      },
+      "triaxial_apparatus_MR2026_Noel2019": {
+        "K_app_MPa_per_mm": 62.9,
+        "P_c_MPa": 45.0,
+        "gamma_tri": -0.5773502691896257,
+        "b_c_AC": 0.00969762515745928,
+        "b_c_SS": 0.011584045584045584,
+        "AC_vs_SS_critical_b_minus_a_ratio": 0.4736617092752044,
+        "AC_slip_DeltaP_crit_tp20_MPa": 0.342207421875,
+        "SS_slip_DeltaP_crit_tp20_MPa": 0.36783632812500006,
+        "AC_aging_DeltaP_crit_tp20_MPa": 0.372962109375,
+        "AC_slip_withLD_DeltaP_crit_tp20_MPa": 0.36783632812500006
+      }
+    }
+  },
+  "theorem3": {
+    "runtime_seconds": 45.516,
+    "monotonic_plane": {
+      "Pid115_aging": {
+        "regime_area_fractions": {
+          "R1": 0.3118,
+          "R2": 0.0383,
+          "R3": 0.3661,
+          "R4": 0.2839
+        },
+        "median_RegimeIV_width_factor_PiDiff": 35.267
+      },
+      "Pid115_slip": {
+        "regime_area_fractions": {
+          "R1": 0.3233,
+          "R2": 0.0361,
+          "R3": 0.3464,
+          "R4": 0.2943
+        },
+        "median_RegimeIV_width_factor_PiDiff": 34.858
+      },
+      "Pid055_aging": {
+        "regime_area_fractions": {
+          "R1": 0.0,
+          "R2": 0.2176,
+          "R3": 0.5,
+          "R4": 0.2824
+        },
+        "median_RegimeIV_width_factor_PiDiff": 50.717
+      },
+      "Pid055_slip": {
+        "regime_area_fractions": {
+          "R1": 0.0,
+          "R2": 0.2028,
+          "R3": 0.5286,
+          "R4": 0.2686
+        },
+        "median_RegimeIV_width_factor_PiDiff": 50.842
+      }
+    },
+    "cyclic_planes": {
+      "Omega_h_plane_aging": {
+        "PiA_0d_uniform_baseline": 0.0036,
+        "exact_milestone_Omega_h": {
+          "Oh01": 0.1,
+          "Oh1": 1.0,
+          "Oh10": 10.0,
+          "Oh100": 100.0,
+          "Oh1000": 1000.0
+        },
+        "bound_II_IV_at_Oh01": 0.0037,
+        "bound_IV_III_at_Oh01": 0.0137,
+        "bound_II_IV_at_Oh1": 0.0038,
+        "bound_IV_III_at_Oh1": 0.0164,
+        "bound_II_IV_at_Oh10": 0.0043,
+        "bound_IV_III_at_Oh10": 0.0291,
+        "bound_II_IV_at_Oh100": 0.0062,
+        "bound_IV_III_at_Oh100": 0.0963,
+        "bound_II_IV_at_Oh1000": 0.017,
+        "bound_IV_III_at_Oh1000": 0.3036,
+        "regime_area_fractions": {
+          "R1": 0.2083,
+          "R2": 0.0551,
+          "R3": 0.4175,
+          "R4": 0.319
+        },
+        "N10_PiA_at_Oh10": 0.0108,
+        "N50_PiA_at_Oh10": 0.0049,
+        "N10_PiA_at_Oh100": 0.0226,
+        "N50_PiA_at_Oh100": 0.0076,
+        "N10_PiA_at_Oh1000": 0.0764,
+        "N50_PiA_at_Oh1000": 0.0231
+      },
+      "Omega_h_plane_slip": {
+        "PiA_0d_uniform_baseline": 0.0027,
+        "exact_milestone_Omega_h": {
+          "Oh01": 0.1,
+          "Oh1": 1.0,
+          "Oh10": 10.0,
+          "Oh100": 100.0,
+          "Oh1000": 1000.0
+        },
+        "bound_II_IV_at_Oh01": 0.0027,
+        "bound_IV_III_at_Oh01": 0.0137,
+        "bound_II_IV_at_Oh1": 0.0028,
+        "bound_IV_III_at_Oh1": 0.0164,
+        "bound_II_IV_at_Oh10": 0.0032,
+        "bound_IV_III_at_Oh10": 0.0291,
+        "bound_II_IV_at_Oh100": 0.0046,
+        "bound_IV_III_at_Oh100": 0.0963,
+        "bound_II_IV_at_Oh1000": 0.0126,
+        "bound_IV_III_at_Oh1000": 0.3036,
+        "regime_area_fractions": {
+          "R1": 0.1667,
+          "R2": 0.0492,
+          "R3": 0.4175,
+          "R4": 0.3666
+        },
+        "N10_PiA_at_Oh10": 0.01,
+        "N50_PiA_at_Oh10": 0.0038,
+        "N10_PiA_at_Oh100": 0.0209,
+        "N50_PiA_at_Oh100": 0.006,
+        "N10_PiA_at_Oh1000": 0.0707,
+        "N50_PiA_at_Oh1000": 0.0182
+      },
+      "Pi_w_plane_aging": {
+        "min_II_IV_PiA": 0.0039,
+        "min_II_IV_Pi_w": 1.9,
+        "min_IV_III_PiA": 0.0258,
+        "min_IV_III_Pi_w": 1.9,
+        "high_freq_Piw4_II_IV_PiA": 0.5641,
+        "high_freq_Piw4_IV_III_PiA": 1.2292
+      },
+      "Pi_w_plane_slip": {
+        "min_II_IV_PiA": 0.003,
+        "min_II_IV_Pi_w": 1.9,
+        "min_IV_III_PiA": 0.0252,
+        "min_IV_III_Pi_w": 1.9,
+        "high_freq_Piw4_II_IV_PiA": 1.0838,
+        "high_freq_Piw4_IV_III_PiA": 2.2472
+      },
+      "max_liouville_error": 7.326861339862489e-11
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "d3_latex": "- \\frac{A_{LD} \\Pi_{d} a - \\mu_{0}}{\\mu_{0}}",
+  "C2_latex": "\\frac{A_{LD} B \\Pi_{irr} a + A_{LD} \\Pi_{d} \\Pi_{p} a + A_{LD} \\Pi_{d} a k_{hat} + A_{LD} \\Pi_{p} \\mu_{0} + B \\mu_{0} - \\Pi_{d} \\mu_{0} - \\Pi_{irr} \\mu_{0} - W_{d} \\mu_{0} - k_{hat} \\mu_{0} - \\mu_{0}}{A_{LD} \\Pi_{d} a - \\mu_{0}}",
+  "C1_latex": "\\frac{A_{LD} B \\Pi_{irr} \\Pi_{p} a + A_{LD} \\Pi_{d} \\Pi_{p} a k_{hat} + A_{LD} \\Pi_{irr} \\Pi_{p} \\mu_{0} + A_{LD} \\Pi_{p} W_{d} \\mu_{0} + A_{LD} \\Pi_{p} k_{hat} \\mu_{0} + B W_{d} \\mu_{0} - \\Pi_{irr} \\mu_{0} - W_{d} k_{hat} \\mu_{0} - W_{d} \\mu_{0} - k_{hat} \\mu_{0}}{A_{LD} \\Pi_{d} a - \\mu_{0}}",
+  "C0_latex": "\\frac{W_{d} k_{hat} \\mu_{0} \\left(A_{LD} \\Pi_{p} - 1\\right)}{A_{LD} \\Pi_{d} a - \\mu_{0}}",
+  "numeric_verification": {
+    "kc_ruina": 0.875,
+    "kc_sr95": 0.6119161212035483,
+    "kc_dil_irr": 0.42831140255951106,
+    "kc_full": 0.5345833605413178,
+    "kc_fast_p": 0.9735916574369348,
+    "kc_drained": 0.9478842997664043
+  },
+  "critical_pressurization_rate_formula": "p_dot_crit = b * sigma0 * V0 / (alpha_LD * Dc)",
+  "dilatancy_LD_feedback_criterion": "chi_DLD = alpha_LD * eps_dil / (b * S * sigma0) < 1"
+}

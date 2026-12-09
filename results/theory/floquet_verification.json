@@ -1,0 +1,183 @@
+{
+  "verifications": {
+    "max_jacobian_fd_error": 2.7535065338923914e-09,
+    "max_numba_vs_scipy_DOP853_error": 1.2736709464888918e-09,
+    "max_theorem1_autonomous_consistency_error": 1.7255368442252566e-11,
+    "max_forced_liouville_error": 4.480660287242699e-11,
+    "forced_orbit_samples": [
+      {
+        "law": "aging",
+        "Pi_d": 0.0,
+        "Pi_Aeff": 0.006,
+        "rho_max": 0.4678998524724789,
+        "liouville_lhs": 0.2189302719437674,
+        "liouville_rhs": 0.21893027194900125,
+        "liouville_err": 5.2338411382635286e-12,
+        "orbit_residual": 8.881784197001252e-16,
+        "delta_cyc_over_T": 0.9999999999994619
+      },
+      {
+        "law": "aging",
+        "Pi_d": 0.0,
+        "Pi_Aeff": 0.02,
+        "rho_max": 1.0605276024535628,
+        "liouville_lhs": 0.19904842895046324,
+        "liouville_rhs": 0.19904842893975574,
+        "liouville_err": 1.0707490449846091e-11,
+        "orbit_residual": 3.552713678800501e-15,
+        "delta_cyc_over_T": 0.9999999999995085
+      },
+      {
+        "law": "aging",
+        "Pi_d": 0.4,
+        "Pi_Aeff": 0.04,
+        "rho_max": 0.10932631996237636,
+        "liouville_lhs": 0.00021189912800311674,
+        "liouville_rhs": 0.0002118991279765487,
+        "liouville_err": 2.656804897610554e-14,
+        "orbit_residual": 2.113864638886298e-13,
+        "delta_cyc_over_T": 0.9999999999990778
+      },
+      {
+        "law": "slip",
+        "Pi_d": 0.0,
+        "Pi_Aeff": 0.006,
+        "rho_max": 0.46821393423374463,
+        "liouville_lhs": 0.2192242882106413,
+        "liouville_rhs": 0.21922428819578754,
+        "liouville_err": 1.4853757113186816e-11,
+        "orbit_residual": 4.163336342344337e-15,
+        "delta_cyc_over_T": 0.9999999999998525
+      },
+      {
+        "law": "slip",
+        "Pi_d": 0.0,
+        "Pi_Aeff": 0.02,
+        "rho_max": 3.6748549768868,
+        "liouville_lhs": 0.19949779198701914,
+        "liouville_rhs": 0.19949779194221254,
+        "liouville_err": 4.480660287242699e-11,
+        "orbit_residual": 4.440892098500626e-16,
+        "delta_cyc_over_T": 0.9999999999995945
+      },
+      {
+        "law": "slip",
+        "Pi_d": 0.4,
+        "Pi_Aeff": 0.04,
+        "rho_max": 0.2661220611483415,
+        "liouville_lhs": 0.00024989126733754346,
+        "liouville_rhs": 0.00024989126730616,
+        "liouville_err": 3.1383478715091284e-14,
+        "orbit_residual": 2.942091015256665e-15,
+        "delta_cyc_over_T": 0.9999999999990191
+      }
+    ],
+    "mercuri_rudnicki2026_exact_rhs_error": 4.440892098500626e-16
+  },
+  "sweeps": {
+    "runtime_seconds": 32.348,
+    "npz_file": "results/theory/theorem2_floquet.npz",
+    "max_liouville_error_across_all_sweeps": 5.685848236680613e-09,
+    "resonant_trough_metrics": {
+      "omega_0_ruina": 0.9354143466934853,
+      "dry_aging_min_PiA": 0.0032187500000000003,
+      "dry_aging_res_Pi_w": 2.0,
+      "dry_slip_min_PiA": 0.0022812500000000003,
+      "dry_slip_res_Pi_w": 2.0,
+      "hm_tight_aging_min_PiA": 0.012432499999999999,
+      "hm_tight_aging_res_Pi_w": 1.8166666666666667,
+      "hm_tight_slip_min_PiA": 0.013482500000000001,
+      "hm_tight_slip_res_Pi_w": 1.9083333333333332,
+      "hm_chan_aging_min_PiA": 0.0034062500000000004,
+      "hm_chan_slip_min_PiA": 0.0024687499999999996,
+      "dilatancy_protection_gain_aging": 3.8625242718446597,
+      "channeling_erosion_ratio_aging": 0.27397948924190635,
+      "channeling_erosion_ratio_slip": 0.1831077322455034
+    },
+    "skin_depth_window_expansion": {
+      "aging_Rk1_PiA_well_Omega005": 0.014295490699800482,
+      "aging_Rk1_PiA_well_Omega100": 0.1001178654350626,
+      "expansion_factor_Omega005_to_100_aging": 7.00345777122991,
+      "permeability_erosion_factor_at_Omega100_aging": 13.79133016460072,
+      "slip_Rk1_PiA_well_Omega005": 0.01467147580180538,
+      "slip_Rk25_PiA_well_Omega005": 0.003265430010526653,
+      "permeability_erosion_factor_at_Omega100_slip": 18.81252600959266
+    },
+    "ratcheting_regimeIV_window": {
+      "aging": {
+        "primary_contiguous_PiA_range": [
+          0.004507867809469583,
+          0.026222678748431292
+        ],
+        "primary_contiguous_Ncrit_range": [
+          0.1078259196973212,
+          66.09728877446015
+        ],
+        "primary_index_span": [
+          6,
+          19
+        ],
+        "reentrant_period1_islands": []
+      },
+      "slip": {
+        "primary_contiguous_PiA_range": [
+          0.0034381444037171497,
+          0.026222678748431292
+        ],
+        "primary_contiguous_Ncrit_range": [
+          0.10782591969746447,
+          71.48858475906087
+        ],
+        "primary_index_span": [
+          4,
+          19
+        ],
+        "reentrant_period1_islands": [
+          {
+            "PiA_range": [
+              0.2,
+              0.2
+            ],
+            "Ncrit_range": [
+              31.377342632075983,
+              31.377342632075983
+            ],
+            "index_span": [
+              34,
+              34
+            ],
+            "physical_mechanism": "Re-entrant period-1 synchronization island above the upper boundary of the 2:1 period-doubling Arnold tongue (high-amplitude forcing re-locks Cycle-1 orbit to rho_max < 1 before permeability ratcheting drives instability)."
+          }
+        ]
+      },
+      "aging_RegimeIV_PiA_range": [
+        0.004507867809469583,
+        0.026222678748431292
+      ],
+      "aging_RegimeIV_Ncrit_range": [
+        0.1078259196973212,
+        66.09728877446015
+      ],
+      "slip_RegimeIV_PiA_range": [
+        0.0034381444037171497,
+        0.026222678748431292
+      ],
+      "slip_RegimeIV_Ncrit_range": [
+        0.10782591969746447,
+        71.48858475906087
+      ]
+    },
+    "triaxial_apparatus_MR2026_Noel2019": {
+      "K_app_MPa_per_mm": 62.9,
+      "P_c_MPa": 45.0,
+      "gamma_tri": -0.5773502691896257,
+      "b_c_AC": 0.00969762515745928,
+      "b_c_SS": 0.011584045584045584,
+      "AC_vs_SS_critical_b_minus_a_ratio": 0.4736617092752044,
+      "AC_slip_DeltaP_crit_tp20_MPa": 0.342207421875,
+      "SS_slip_DeltaP_crit_tp20_MPa": 0.36783632812500006,
+      "AC_aging_DeltaP_crit_tp20_MPa": 0.372962109375,
+      "AC_slip_withLD_DeltaP_crit_tp20_MPa": 0.36783632812500006
+    }
+  }
+}

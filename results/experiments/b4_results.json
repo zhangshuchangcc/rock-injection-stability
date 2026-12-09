@@ -1,0 +1,725 @@
+{
+  "benchmark": "B4",
+  "source": "Ito, Aoki, Mukuhira & Yabe (2024, Earth, Planets and Space, 76:149)",
+  "rock_and_fluid": {
+    "rock": "Mogami andesite",
+    "fluid": "130 mPa*s aqueous xanthan-gum polymer solution (non-Newtonian shear-thinning; effective Newtonian eta_f=0.130 Pa*s used in FVM)",
+    "geometry_note": "Sub-meter Mogami andesite specimen (600 mm width, 708 mm saw-cut fault length between truncated prism ends, central 5x5 mm transverse injection groove, 39 strain gauges in rows F/C/B)",
+    "E_GPa": 16.3,
+    "nu": 0.2,
+    "G_star_GPa": 8.49,
+    "fault_L_mm": 708.0,
+    "fault_W_mm": 600.0,
+    "eta_f_Pa_s": 0.13
+  },
+  "scoring_summary": {
+    "n_obs_total": 7,
+    "n_obs_cont": 5,
+    "observables_n7_spec": [
+      "(t60_pred - 5.20s)/0.5s",
+      "(t80_pred - 5.40s)/0.5s",
+      "|t_nuc_pred - 5.60s|/0.5s (3.0 s / 0.5 s = 6.0 normalized if no runaway; squared = 36)",
+      "|L_nuc_pred - 80.0mm|/20.0mm (120 mm / 20 mm = 6.0 normalized if no runaway; squared = 36)",
+      "|L_arrest3_pred - 40.0mm|/20.0mm",
+      "ExpII_runaway_flag (0.0 if correct else 6.0; squared = 36)",
+      "ExpIII_arrest_flag (0.0 if correct else 6.0; squared = 36)"
+    ],
+    "observables_cont5_spec": [
+      "(t60_pred - 5.20s)/0.5s",
+      "(t80_pred - 5.40s)/0.5s",
+      "|t_nuc_pred - 5.60s|/0.5s",
+      "|L_nuc_pred - 80.0mm|/20.0mm",
+      "|L_arrest3_pred - 40.0mm|/20.0mm"
+    ],
+    "aic_bic_small_sample_caveat": "Because n_obs_total = 7 < e^2 = 7.389 (ln(7) = 1.946 < 2.0), BIC < AIC holds mathematically and finite-sample AICc diverges at k = 6; furthermore two entries are binary regime flags. Primary quantitative evaluation should therefore inspect raw per-observable errors, exp2_late_front_RMSE_s, and pure continuous rss_cont alongside composite rss_norm/AIC/BIC."
+  },
+  "calibration_locked": {
+    "mu_s_from_ExpI": 0.3939,
+    "mu_d_from_ExpI_exact": 0.3485,
+    "a_rsf": 0.0055,
+    "b_rsf": 0.0145,
+    "Dc_um": 0.5,
+    "Rk_anchored_from_B3a": 1.8,
+    "Rk_origin_note": "Assumed smooth saw-cut value 1.8 matching B3a smooth saw-cut prior (not directly fitted on B3a)",
+    "sigma_k_anchored_from_B2_MPa": 10.4,
+    "alpha_LD_anchored_from_B1": 0.05,
+    "eps_dil_over_S_MPa": 0.035,
+    "delta_k_um": 5.0,
+    "sigma_patch_factor": 0.55,
+    "V0_ref_m_s": 5e-05,
+    "W_leak_thm1": 0.01,
+    "t_inj_ramp_thm1_s": 4.5,
+    "alpha_h0_from_ExpII_early_m2_s": 0.0003343117256624002,
+    "calibration_spatial_inner_40mm_gauges": [
+      "F+1 (+20mm: 3.60s)",
+      "F+2 (+40mm: 4.40s)",
+      "F-2 (-40mm: 5.10s; bilateral completion at t=5.10s)"
+    ],
+    "analytical_nucleation_half_length": {
+      "convention": "1D planar crack half-length (comparable to observed +/-80 mm half-length L_nuc=80.0 mm)",
+      "pathway_type": "Conditional post-event reconstruction given observed runaway injection pressure P=3.760 MPa",
+      "sigma_patch_MPa": 4.422,
+      "V0_ref_m_s": 5e-05,
+      "W_leak_thm1": 0.01,
+      "t_inj_ramp_thm1_s": 4.5,
+      "Pi_d": 0.5669,
+      "Pi_diff": 0.0004389574358356346,
+      "Pi_p": 0.00189,
+      "r_p": 0.00652,
+      "L_R_Ruina_ambient_mm": 72.67,
+      "L_R_Ruina_patch_mm": 106.66,
+      "Rubin_Ampuero_Lc_dry_half_mm": 54.7,
+      "Theorem1_k_hat_c": 1.1016,
+      "Theorem1_Lc_HM_half_mm": 100.87,
+      "conditional_overestimate_pct": 26.1,
+      "retrospective_t4p40s": {
+        "pathway_type": "Retrospectively picked pre-runaway forecast at t=4.40 s (lead 1.20 s; uses ONLY F+1 at 3.60 s, F+2 at 4.40 s, and P(t<=4.40 s); ZERO F-2 5.10 s data)",
+        "P_well_MPa": 2.482,
+        "pdot_MPa_s": 0.4927,
+        "alpha_h0_m2_s": 0.0007244359600749906,
+        "sigma_patch_MPa": 5.125,
+        "Pi_d": 0.4891,
+        "Pi_diff": 0.0012776380168972644,
+        "Pi_p": 0.00096,
+        "r_p": 0.00332,
+        "L_R_Ruina_patch_mm": 92.03,
+        "Rubin_Ampuero_Lc_dry_half_mm": 47.2,
+        "Theorem1_k_hat_c": 1.1743,
+        "Theorem1_Lc_HM_half_mm": 81.65,
+        "rel_err_vs_80mm_pct": 2.1
+      },
+      "bilateral_40mm_complete_t5p10s": {
+        "pathway_type": "Earliest availability of bilateral |x|<=40 mm calibration at t=5.10 s (lead 0.50 s, upon F-2 arrival at -40 mm)",
+        "P_well_MPa": 3.341,
+        "pdot_MPa_s": 0.6856,
+        "alpha_h0_m2_s": 0.0003343117256624002,
+        "sigma_patch_MPa": 4.652,
+        "Pi_d": 0.5388,
+        "Pi_diff": 0.0004859054232341933,
+        "Pi_p": 0.00147,
+        "r_p": 0.00508,
+        "L_R_Ruina_patch_mm": 101.38,
+        "Rubin_Ampuero_Lc_dry_half_mm": 51.99,
+        "Theorem1_k_hat_c": 1.1276,
+        "Theorem1_Lc_HM_half_mm": 93.66,
+        "rel_err_vs_80mm_pct": 17.1
+      }
+    }
+  },
+  "observed_experiments": {
+    "Experiment_I": {
+      "sigma_F_MPa": 6.5947,
+      "tau_peak_MPa": 2.5979,
+      "tau_post_MPa": 2.2982,
+      "dTau_drop_MPa": 0.2998,
+      "t_slip_s": 643.8,
+      "mu_s_locked": 0.3939,
+      "mu_d_locked": 0.3485,
+      "delta_mu_locked": 0.0455
+    },
+    "Experiment_II": {
+      "sigma_F_MPa": 6.4898,
+      "tau_F_MPa": 2.2782,
+      "stress_ratio_tau_over_sig": 0.351,
+      "criticality_tau_over_mus_sig": 0.8911,
+      "P_crit_Coulomb_MPa": 0.7067,
+      "t_inj_s": 2040.0,
+      "t_nuc_abs_s": 2045.6,
+      "t_nuc_rel_s": 5.6,
+      "P_at_runaway_MPa": 3.76,
+      "L_nuc_obs_mm": 80.0,
+      "runaway_occurred_obs": 1,
+      "front_arrivals": [
+        {
+          "gauge": "F+1",
+          "x_mm": 20.0,
+          "abs_x_mm": 20.0,
+          "t_abs_s": 2043.6,
+          "t_rel_s": 3.6,
+          "min_dstrain_ue": -3.94,
+          "is_early_cal": true
+        },
+        {
+          "gauge": "F+2",
+          "x_mm": 40.0,
+          "abs_x_mm": 40.0,
+          "t_abs_s": 2044.4,
+          "t_rel_s": 4.4,
+          "min_dstrain_ue": -5.25,
+          "is_early_cal": true
+        },
+        {
+          "gauge": "F+3",
+          "x_mm": 60.0,
+          "abs_x_mm": 60.0,
+          "t_abs_s": 2045.1,
+          "t_rel_s": 5.1,
+          "min_dstrain_ue": -9.0,
+          "is_early_cal": false
+        },
+        {
+          "gauge": "F+4",
+          "x_mm": 80.0,
+          "abs_x_mm": 80.0,
+          "t_abs_s": 2045.3,
+          "t_rel_s": 5.3,
+          "min_dstrain_ue": -7.38,
+          "is_early_cal": false
+        },
+        {
+          "gauge": "F-2",
+          "x_mm": -40.0,
+          "abs_x_mm": 40.0,
+          "t_abs_s": 2045.1,
+          "t_rel_s": 5.1,
+          "min_dstrain_ue": -10.94,
+          "is_early_cal": true
+        },
+        {
+          "gauge": "F-3",
+          "x_mm": -60.0,
+          "abs_x_mm": 60.0,
+          "t_abs_s": 2045.3,
+          "t_rel_s": 5.3,
+          "min_dstrain_ue": -9.0,
+          "is_early_cal": false
+        },
+        {
+          "gauge": "F-4",
+          "x_mm": -80.0,
+          "abs_x_mm": 80.0,
+          "t_abs_s": 2045.5,
+          "t_rel_s": 5.5,
+          "min_dstrain_ue": -8.0,
+          "is_early_cal": false
+        }
+      ]
+    },
+    "Experiment_III": {
+      "sigma_F_MPa": 6.5048,
+      "tau_F_MPa": 1.9984,
+      "stress_ratio_tau_over_sig": 0.3072,
+      "criticality_tau_over_mus_sig": 0.7799,
+      "P_crit_Coulomb_MPa": 1.4319,
+      "t_inj_s": 2710.0,
+      "P_max_MPa": 4.834,
+      "L_arrest_obs_mm": 40.0,
+      "runaway_occurred_obs": 0,
+      "mean_3row_max_dstrain_ue_by_gauge": [
+        1.41,
+        2.11,
+        4.66,
+        7.52,
+        16.59,
+        46.82,
+        42.54,
+        59.32,
+        5.42,
+        2.17,
+        2.36,
+        1.93,
+        0.94
+      ]
+    }
+  },
+  "forecast_cutoff_sensitivity": [
+    {
+      "label": "t=3.00s (pre-arrival, prior)",
+      "t_cut_s": 3.0,
+      "lead_time_s": 2.6,
+      "is_pre_bilateral_replay": true,
+      "P_known_MPa": 0.622,
+      "pdot_0p5_to_tcut_MPa_s": 0.2035,
+      "alpha_h0_replay_m2_s": 0.000291,
+      "analytical_replay_diffusivity": {
+        "L_dry_RA_mm": 39.3,
+        "L_dry_RA_err_pct": -50.8,
+        "L_coupled_HM_mm": 63.9,
+        "L_coupled_HM_err_pct": -20.1
+      },
+      "analytical_locked_ah": {
+        "L_dry_RA_mm": 39.3,
+        "L_dry_RA_err_pct": -50.8,
+        "L_coupled_HM_mm": 63.9,
+        "L_coupled_HM_err_pct": -20.1
+      },
+      "pde_prescribed_P_proposed": {
+        "t_nuc_s": 5.37,
+        "t_nuc_signed_err_s": -0.23,
+        "L_nuc_mm": 157.1,
+        "L_nuc_signed_err_pct": 96.4
+      },
+      "pde_prescribed_P_const_perm_rsf": {
+        "t_nuc_s": 5.75,
+        "t_nuc_signed_err_s": 0.15,
+        "L_nuc_mm": 139.4,
+        "L_nuc_signed_err_pct": 74.2
+      },
+      "pde_truncated_P_proposed": {
+        "t_nuc_s": 7.96,
+        "t_nuc_signed_err_s": 2.36,
+        "L_nuc_mm": 33.2,
+        "L_nuc_signed_err_pct": -58.5
+      },
+      "pde_truncated_P_const_perm_rsf": {
+        "t_nuc_s": null,
+        "t_nuc_signed_err_s": null,
+        "L_nuc_mm": null,
+        "L_nuc_signed_err_pct": null
+      }
+    },
+    {
+      "label": "t=3.60s (+20mm only)",
+      "t_cut_s": 3.6,
+      "lead_time_s": 2.0,
+      "is_pre_bilateral_replay": true,
+      "P_known_MPa": 1.296,
+      "pdot_0p5_to_tcut_MPa_s": 0.2937,
+      "alpha_h0_replay_m2_s": 0.001,
+      "analytical_replay_diffusivity": {
+        "L_dry_RA_mm": 41.9,
+        "L_dry_RA_err_pct": -47.7,
+        "L_coupled_HM_mm": 69.3,
+        "L_coupled_HM_err_pct": -13.3
+      },
+      "analytical_locked_ah": {
+        "L_dry_RA_mm": 41.9,
+        "L_dry_RA_err_pct": -47.7,
+        "L_coupled_HM_mm": 69.3,
+        "L_coupled_HM_err_pct": -13.3
+      },
+      "pde_prescribed_P_proposed": {
+        "t_nuc_s": 4.0,
+        "t_nuc_signed_err_s": -1.6,
+        "L_nuc_mm": 37.6,
+        "L_nuc_signed_err_pct": -53.0
+      },
+      "pde_prescribed_P_const_perm_rsf": {
+        "t_nuc_s": 3.97,
+        "t_nuc_signed_err_s": -1.63,
+        "L_nuc_mm": 50.9,
+        "L_nuc_signed_err_pct": -36.4
+      },
+      "pde_truncated_P_proposed": {
+        "t_nuc_s": 4.45,
+        "t_nuc_signed_err_s": -1.15,
+        "L_nuc_mm": 46.5,
+        "L_nuc_signed_err_pct": -41.9
+      },
+      "pde_truncated_P_const_perm_rsf": {
+        "t_nuc_s": 4.46,
+        "t_nuc_signed_err_s": -1.14,
+        "L_nuc_mm": 77.4,
+        "L_nuc_signed_err_pct": -3.2
+      }
+    },
+    {
+      "label": "t=4.00s (+20mm + ramp)",
+      "t_cut_s": 4.0,
+      "lead_time_s": 1.6,
+      "is_pre_bilateral_replay": true,
+      "P_known_MPa": 1.895,
+      "pdot_0p5_to_tcut_MPa_s": 0.4047,
+      "alpha_h0_replay_m2_s": 0.001,
+      "analytical_replay_diffusivity": {
+        "L_dry_RA_mm": 44.4,
+        "L_dry_RA_err_pct": -44.5,
+        "L_coupled_HM_mm": 75.1,
+        "L_coupled_HM_err_pct": -6.2
+      },
+      "analytical_locked_ah": {
+        "L_dry_RA_mm": 44.4,
+        "L_dry_RA_err_pct": -44.5,
+        "L_coupled_HM_mm": 75.0,
+        "L_coupled_HM_err_pct": -6.2
+      },
+      "pde_prescribed_P_proposed": {
+        "t_nuc_s": 4.0,
+        "t_nuc_signed_err_s": -1.6,
+        "L_nuc_mm": 37.6,
+        "L_nuc_signed_err_pct": -53.0
+      },
+      "pde_prescribed_P_const_perm_rsf": {
+        "t_nuc_s": 3.97,
+        "t_nuc_signed_err_s": -1.63,
+        "L_nuc_mm": 50.9,
+        "L_nuc_signed_err_pct": -36.4
+      },
+      "pde_truncated_P_proposed": {
+        "t_nuc_s": 4.05,
+        "t_nuc_signed_err_s": -1.55,
+        "L_nuc_mm": 50.9,
+        "L_nuc_signed_err_pct": -36.4
+      },
+      "pde_truncated_P_const_perm_rsf": {
+        "t_nuc_s": 3.97,
+        "t_nuc_signed_err_s": -1.63,
+        "L_nuc_mm": 50.9,
+        "L_nuc_signed_err_pct": -36.4
+      }
+    },
+    {
+      "label": "t=4.40s (+20, +40mm; pre-4.75s)",
+      "t_cut_s": 4.4,
+      "lead_time_s": 1.2,
+      "is_pre_bilateral_replay": true,
+      "P_known_MPa": 2.482,
+      "pdot_0p5_to_tcut_MPa_s": 0.4927,
+      "alpha_h0_replay_m2_s": 0.0007244359600749906,
+      "analytical_replay_diffusivity": {
+        "L_dry_RA_mm": 47.2,
+        "L_dry_RA_err_pct": -41.0,
+        "L_coupled_HM_mm": 81.7,
+        "L_coupled_HM_err_pct": 2.1
+      },
+      "analytical_locked_ah": {
+        "L_dry_RA_mm": 47.2,
+        "L_dry_RA_err_pct": -41.0,
+        "L_coupled_HM_mm": 81.6,
+        "L_coupled_HM_err_pct": 2.1
+      },
+      "pde_prescribed_P_proposed": {
+        "t_nuc_s": 4.13,
+        "t_nuc_signed_err_s": -1.47,
+        "L_nuc_mm": 50.9,
+        "L_nuc_signed_err_pct": -36.4
+      },
+      "pde_prescribed_P_const_perm_rsf": {
+        "t_nuc_s": 4.01,
+        "t_nuc_signed_err_s": -1.59,
+        "L_nuc_mm": 37.6,
+        "L_nuc_signed_err_pct": -53.0
+      },
+      "pde_truncated_P_proposed": {
+        "t_nuc_s": 4.13,
+        "t_nuc_signed_err_s": -1.47,
+        "L_nuc_mm": 50.9,
+        "L_nuc_signed_err_pct": -36.4
+      },
+      "pde_truncated_P_const_perm_rsf": {
+        "t_nuc_s": 4.01,
+        "t_nuc_signed_err_s": -1.59,
+        "L_nuc_mm": 37.6,
+        "L_nuc_signed_err_pct": -53.0
+      }
+    },
+    {
+      "label": "t=5.10s (bilat. +-40mm complete)",
+      "t_cut_s": 5.1,
+      "lead_time_s": 0.5,
+      "is_pre_bilateral_replay": false,
+      "P_known_MPa": 3.341,
+      "pdot_0p5_to_tcut_MPa_s": 0.6856,
+      "alpha_h0_replay_m2_s": 0.0003343117256624002,
+      "analytical_replay_diffusivity": {
+        "L_dry_RA_mm": 52.0,
+        "L_dry_RA_err_pct": -35.0,
+        "L_coupled_HM_mm": 93.7,
+        "L_coupled_HM_err_pct": 17.1
+      },
+      "analytical_locked_ah": {
+        "L_dry_RA_mm": 52.0,
+        "L_dry_RA_err_pct": -35.0,
+        "L_coupled_HM_mm": 93.7,
+        "L_coupled_HM_err_pct": 17.1
+      },
+      "pde_prescribed_P_proposed": {
+        "t_nuc_s": 5.03,
+        "t_nuc_signed_err_s": -0.57,
+        "L_nuc_mm": 108.4,
+        "L_nuc_signed_err_pct": 35.5
+      },
+      "pde_prescribed_P_const_perm_rsf": {
+        "t_nuc_s": 4.48,
+        "t_nuc_signed_err_s": -1.12,
+        "L_nuc_mm": 46.5,
+        "L_nuc_signed_err_pct": -41.9
+      },
+      "pde_truncated_P_proposed": {
+        "t_nuc_s": 5.03,
+        "t_nuc_signed_err_s": -0.57,
+        "L_nuc_mm": 108.4,
+        "L_nuc_signed_err_pct": 35.5
+      },
+      "pde_truncated_P_const_perm_rsf": {
+        "t_nuc_s": 4.48,
+        "t_nuc_signed_err_s": -1.12,
+        "L_nuc_mm": 46.5,
+        "L_nuc_signed_err_pct": -41.9
+      }
+    }
+  ],
+  "pre_bilateral_right_censored_t4p40": {
+    "t_cut_s": 4.4,
+    "lead_time_s": 1.2,
+    "alpha_h0_censored_m2_s": 0.0005248074602497723,
+    "analytical_coupled_HM_mm": 81.6,
+    "analytical_coupled_HM_err_pct": 2.1,
+    "pde_truncated_P_proposed_t_nuc_s": 4.25,
+    "pde_truncated_P_proposed_L_nuc_mm": 50.9
+  },
+  "models_and_6_ablation": {
+    "Proposed_Full_Coupled_Continuum": {
+      "k_params": 6,
+      "n_obs_total": 7,
+      "n_obs_cont": 5,
+      "exp2_runaway_pred": 1,
+      "exp2_t_nuc_pred_s": 5.03,
+      "exp2_t_nuc_err_s": 0.57,
+      "exp2_L_nuc_pred_mm": 108.4,
+      "exp2_L_p_at_nuc_mm": 37.6,
+      "exp2_L_nuc_err_mm": 28.4,
+      "exp2_Vmax_m_s": 0.01339,
+      "exp2_front_arrivals_pred_s": {
+        "20.0": 4.16,
+        "40.0": 4.37,
+        "60.0": 4.45,
+        "80.0": 4.66
+      },
+      "exp2_late_front_RMSE_s": 0.745,
+      "exp3_runaway_pred": 0,
+      "exp3_Vmax_m_s": 2e-05,
+      "exp3_L_arrest_pred_mm": 59.7,
+      "exp3_L_tip_max_mm": 59.7,
+      "exp3_L_arrest_err_mm": 19.7,
+      "both_regimes_correct": 1,
+      "rss_cont": 8.727,
+      "rss_norm": 8.727,
+      "AIC": 13.54,
+      "BIC": 13.22
+    },
+    "Ablation1_NoSlipPerm_Rk1": {
+      "k_params": 5,
+      "n_obs_total": 7,
+      "n_obs_cont": 5,
+      "exp2_runaway_pred": 1,
+      "exp2_t_nuc_pred_s": 5.65,
+      "exp2_t_nuc_err_s": 0.05,
+      "exp2_L_nuc_pred_mm": 148.2,
+      "exp2_L_p_at_nuc_mm": 42.0,
+      "exp2_L_nuc_err_mm": 68.2,
+      "exp2_Vmax_m_s": 0.0284,
+      "exp2_front_arrivals_pred_s": {
+        "20.0": 4.16,
+        "40.0": 4.41,
+        "60.0": 4.54,
+        "80.0": 4.87
+      },
+      "exp2_late_front_RMSE_s": 0.599,
+      "exp3_runaway_pred": 0,
+      "exp3_Vmax_m_s": 5e-05,
+      "exp3_L_arrest_pred_mm": 55.3,
+      "exp3_L_tip_max_mm": 59.7,
+      "exp3_L_arrest_err_mm": 15.3,
+      "both_regimes_correct": 1,
+      "rss_cont": 15.089,
+      "rss_norm": 15.089,
+      "AIC": 15.38,
+      "BIC": 15.11
+    },
+    "Ablation2_NoCompaction_SigkInf": {
+      "k_params": 5,
+      "n_obs_total": 7,
+      "n_obs_cont": 5,
+      "exp2_runaway_pred": 1,
+      "exp2_t_nuc_pred_s": 4.41,
+      "exp2_t_nuc_err_s": 1.19,
+      "exp2_L_nuc_pred_mm": 33.2,
+      "exp2_L_p_at_nuc_mm": 24.3,
+      "exp2_L_nuc_err_mm": 46.8,
+      "exp2_Vmax_m_s": 0.01727,
+      "exp2_front_arrivals_pred_s": {
+        "20.0": 4.2,
+        "40.0": 4.4,
+        "60.0": 4.58,
+        "80.0": 4.79
+      },
+      "exp2_late_front_RMSE_s": 0.615,
+      "exp3_runaway_pred": 0,
+      "exp3_Vmax_m_s": 2e-05,
+      "exp3_L_arrest_pred_mm": 55.3,
+      "exp3_L_tip_max_mm": 55.3,
+      "exp3_L_arrest_err_mm": 15.3,
+      "both_regimes_correct": 1,
+      "rss_cont": 14.751,
+      "rss_norm": 14.751,
+      "AIC": 15.22,
+      "BIC": 14.95
+    },
+    "Ablation3_NoDilatancy_Eps0": {
+      "k_params": 5,
+      "n_obs_total": 7,
+      "n_obs_cont": 5,
+      "exp2_runaway_pred": 1,
+      "exp2_t_nuc_pred_s": 4.17,
+      "exp2_t_nuc_err_s": 1.43,
+      "exp2_L_nuc_pred_mm": 28.8,
+      "exp2_L_p_at_nuc_mm": 19.9,
+      "exp2_L_nuc_err_mm": 51.2,
+      "exp2_Vmax_m_s": 0.08042,
+      "exp2_front_arrivals_pred_s": {
+        "20.0": 4.16,
+        "40.0": 4.17,
+        "60.0": 4.35,
+        "80.0": 4.59
+      },
+      "exp2_late_front_RMSE_s": 0.83,
+      "exp3_runaway_pred": 0,
+      "exp3_Vmax_m_s": 2e-05,
+      "exp3_L_arrest_pred_mm": 59.7,
+      "exp3_L_tip_max_mm": 59.7,
+      "exp3_L_arrest_err_mm": 19.7,
+      "both_regimes_correct": 1,
+      "rss_cont": 21.218,
+      "rss_norm": 21.218,
+      "AIC": 17.76,
+      "BIC": 17.49
+    },
+    "Ablation4_NoLinkerDieterich_aLD0": {
+      "k_params": 5,
+      "n_obs_total": 7,
+      "n_obs_cont": 5,
+      "exp2_runaway_pred": 1,
+      "exp2_t_nuc_pred_s": 4.97,
+      "exp2_t_nuc_err_s": 0.63,
+      "exp2_L_nuc_pred_mm": 108.4,
+      "exp2_L_p_at_nuc_mm": 37.6,
+      "exp2_L_nuc_err_mm": 28.4,
+      "exp2_Vmax_m_s": 0.06968,
+      "exp2_front_arrivals_pred_s": {
+        "20.0": 4.04,
+        "40.0": 4.17,
+        "60.0": 4.5,
+        "80.0": 4.67
+      },
+      "exp2_late_front_RMSE_s": 0.715,
+      "exp3_runaway_pred": 0,
+      "exp3_Vmax_m_s": 2e-05,
+      "exp3_L_arrest_pred_mm": 59.7,
+      "exp3_L_tip_max_mm": 59.7,
+      "exp3_L_arrest_err_mm": 19.7,
+      "both_regimes_correct": 1,
+      "rss_cont": 8.666,
+      "rss_norm": 8.666,
+      "AIC": 11.49,
+      "BIC": 11.22
+    },
+    "ConstPermeability_RSF": {
+      "k_params": 3,
+      "n_obs_total": 7,
+      "n_obs_cont": 5,
+      "exp2_runaway_pred": 1,
+      "exp2_t_nuc_pred_s": 4.48,
+      "exp2_t_nuc_err_s": 1.12,
+      "exp2_L_nuc_pred_mm": 46.5,
+      "exp2_L_p_at_nuc_mm": 24.3,
+      "exp2_L_nuc_err_mm": 33.5,
+      "exp2_Vmax_m_s": 0.05438,
+      "exp2_front_arrivals_pred_s": {
+        "20.0": 4.08,
+        "40.0": 4.32,
+        "60.0": 4.48,
+        "80.0": 4.77
+      },
+      "exp2_late_front_RMSE_s": 0.676,
+      "exp3_runaway_pred": 0,
+      "exp3_Vmax_m_s": 1e-05,
+      "exp3_L_arrest_pred_mm": 50.9,
+      "exp3_L_tip_max_mm": 50.9,
+      "exp3_L_arrest_err_mm": 10.9,
+      "both_regimes_correct": 1,
+      "rss_cont": 11.781,
+      "rss_norm": 11.781,
+      "AIC": 9.64,
+      "BIC": 9.48
+    },
+    "ConstFriction_Coupled_Ab5": {
+      "k_params": 4,
+      "n_obs_total": 7,
+      "n_obs_cont": 5,
+      "exp2_runaway_pred": 0,
+      "exp2_t_nuc_pred_s": null,
+      "exp2_t_nuc_err_s": 3.0,
+      "exp2_L_nuc_pred_mm": null,
+      "exp2_L_p_at_nuc_mm": null,
+      "exp2_L_nuc_err_mm": 120.0,
+      "exp2_Vmax_m_s": 2e-05,
+      "exp2_front_arrivals_pred_s": {
+        "20.0": 3.84,
+        "40.0": 4.28,
+        "60.0": 4.8,
+        "80.0": 5.24
+      },
+      "exp2_late_front_RMSE_s": 0.305,
+      "exp3_runaway_pred": 0,
+      "exp3_Vmax_m_s": 0.00056,
+      "exp3_L_arrest_pred_mm": 170.4,
+      "exp3_L_tip_max_mm": 179.2,
+      "exp3_L_arrest_err_mm": 130.4,
+      "both_regimes_correct": 0,
+      "rss_cont": 115.253,
+      "rss_norm": 151.253,
+      "AIC": 29.51,
+      "BIC": 29.29
+    },
+    "ConstFriction_ConstPermeability": {
+      "k_params": 2,
+      "n_obs_total": 7,
+      "n_obs_cont": 5,
+      "exp2_runaway_pred": 0,
+      "exp2_t_nuc_pred_s": null,
+      "exp2_t_nuc_err_s": 3.0,
+      "exp2_L_nuc_pred_mm": null,
+      "exp2_L_p_at_nuc_mm": null,
+      "exp2_L_nuc_err_mm": 120.0,
+      "exp2_Vmax_m_s": 0.00215,
+      "exp2_front_arrivals_pred_s": {
+        "20.0": 3.88,
+        "40.0": 4.32,
+        "60.0": 4.92,
+        "80.0": 5.4
+      },
+      "exp2_late_front_RMSE_s": 0.198,
+      "exp3_runaway_pred": 0,
+      "exp3_Vmax_m_s": 0.00077,
+      "exp3_L_arrest_pred_mm": 139.4,
+      "exp3_L_tip_max_mm": 148.2,
+      "exp3_L_arrest_err_mm": 99.4,
+      "both_regimes_correct": 0,
+      "rss_cont": 97.015,
+      "rss_norm": 133.014,
+      "AIC": 24.61,
+      "BIC": 24.5
+    },
+    "SpringSlider_Ab6": {
+      "k_params": 2,
+      "n_obs_total": 7,
+      "n_obs_cont": 5,
+      "exp2_runaway_pred": 1,
+      "exp2_t_nuc_pred_s": 3.44,
+      "exp2_t_nuc_err_s": 2.16,
+      "exp2_L_nuc_pred_mm": 354.0,
+      "exp2_L_p_at_nuc_mm": 354.0,
+      "exp2_L_nuc_err_mm": 274.0,
+      "exp2_Vmax_m_s": 0.01495,
+      "exp2_front_arrivals_pred_s": {
+        "20.0": 3.444,
+        "40.0": 3.444,
+        "60.0": 3.444,
+        "80.0": 3.444
+      },
+      "exp2_late_front_RMSE_s": 1.859,
+      "exp3_runaway_pred": 1,
+      "exp3_Vmax_m_s": 0.013,
+      "exp3_L_arrest_pred_mm": 354.0,
+      "exp3_L_tip_max_mm": 354.0,
+      "exp3_L_arrest_err_mm": 314.0,
+      "both_regimes_correct": 0,
+      "rss_cont": 480.48,
+      "rss_norm": 516.48,
+      "AIC": 34.11,
+      "BIC": 34.0
+    }
+  },
+  "evaluation_protocol": "Gauge extrema in experiment II were identified retrospectively at 10 Hz. Time-truncated replays do not represent independent online forecasts. The named model variants are simplified comparisons run in a common solver."
+}
